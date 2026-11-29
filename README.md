@@ -1,7 +1,6 @@
 # SimReady Catalog
 
-NVIDIA's [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) is a
-<!-- generated-dataset-summary:start -->489.68 GB dataset of 2,677 simulation-ready 3D models for robotics and Physical AI.<!-- generated-dataset-summary:end -->
+NVIDIA's [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) is a <!-- generated-dataset-summary:start -->489.68 GB dataset of 2,677 simulation-ready 3D models for robotics and Physical AI.<!-- generated-dataset-summary:end -->
 Every asset ships with tuned physics (mass, inertia, collision shapes), PBR materials,
 and engine-specific variants for PhysX, MuJoCo, and Newton. The dataset is released
 under CC-BY-4.0 -- but as of this writing, NVIDIA ships no dataset card, no summary
