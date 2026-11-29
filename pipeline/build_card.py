@@ -2,13 +2,137 @@ import json
 import logging
 from pathlib import Path
 
-from pipeline.config import CARD_DIR, DATA_DIR
+from pipeline.config import CARD_DIR, DATA_DIR, ROOT
 
 logger = logging.getLogger(__name__)
+
+README_FINDINGS_START = "<!-- generated-key-findings:start -->"
+README_FINDINGS_END = "<!-- generated-key-findings:end -->"
+README_SUMMARY_START = "<!-- generated-dataset-summary:start -->"
+README_SUMMARY_END = "<!-- generated-dataset-summary:end -->"
 
 
 def _fmt_int(n):
     return f"{int(n):,}" if n is not None else "n/a"
+
+
+def render_readme_summary(stats) -> str:
+    return (
+        f"{stats.get('total_size_gb', 0):g} GB dataset of "
+        f"{_fmt_int(stats.get('n_assets'))} simulation-ready 3D models "
+        "for robotics and Physical AI."
+    )
+
+
+def render_readme_findings(stats) -> str:
+    variants = stats.get("variant_counts") or {}
+    lines = [
+        f"- **{_fmt_int(stats.get('n_assets'))} assets** across "
+        f"**{_fmt_int(stats.get('n_categories'))} taxonomy groups**",
+        f"- **{_fmt_int(stats.get('n_files'))} files** totaling "
+        f"{stats.get('total_size_gb', 0):g} GB",
+    ]
+
+    variant_names = ("PhysX", "MuJoCo", "Newton")
+    if all(name in variants for name in variant_names):
+        counts = [_fmt_int(variants[name]) for name in variant_names]
+        lines.append(
+            f"- Physics variants: **PhysX {counts[0]}**, **MuJoCo {counts[1]}**, "
+            f"**Newton {counts[2]}**; "
+            f"**{_fmt_int(stats.get('n_no_payloads'))} assets** have no payload files"
+        )
+
+    lines.append(f"- **{_fmt_int(stats.get('articulated_count'))} articulated assets**")
+
+    mass = stats.get("mass_stats") or {}
+    if mass:
+        outlier_count = stats.get("mass_outliers_count") or 0
+        outlier_note = ""
+        if outlier_count:
+            threshold = stats.get("mass_outlier_threshold_kg", 0)
+            outlier_note = (
+                f"; {_fmt_int(outlier_count)} exceed "
+                f"{threshold:,.0f} kg"
+            )
+        lines.append(
+            f"- Median mass **{mass['median']:g} kg**{outlier_note}"
+        )
+
+    pass_rate = stats.get("validation_pass_rate")
+    if pass_rate is not None:
+        failing = [
+            requirement for requirement, _ in (stats.get("failing_requirements_top") or [])[:3]
+        ]
+        failure_note = (
+            f"; top failing requirements are {', '.join(failing)}" if failing else ""
+        )
+        lines.append(
+            f"- **{pass_rate}% validation pass rate** across FET features{failure_note}"
+        )
+
+    dates = stats.get("growth_by_date") or {}
+    first_date = stats.get("packaged_date_min")
+    last_date = stats.get("packaged_date_max")
+    if first_date and last_date:
+        latest_bulk_date, latest_bulk_count = (
+            max(dates.items(), key=lambda item: item[1]) if dates else (None, None)
+        )
+        bulk_note = (
+            f", with the bulk ({_fmt_int(latest_bulk_count)} assets) packaged "
+            f"on {latest_bulk_date}"
+            if latest_bulk_date
+            else ""
+        )
+        lines.append(
+            f"- Deploy dates span **{first_date} to {last_date}**{bulk_note}"
+        )
+
+    lines.append("- Licensed **CC-BY-4.0**")
+    return "\n".join(lines)
+
+
+def update_root_readme(stats, readme_path: Path | None = None) -> None:
+    readme_path = readme_path or ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    updated = _replace_generated_section(
+        readme,
+        README_SUMMARY_START,
+        README_SUMMARY_END,
+        render_readme_summary(stats),
+        readme_path,
+    )
+    updated = _replace_generated_section(
+        updated,
+        README_FINDINGS_START,
+        README_FINDINGS_END,
+        render_readme_findings(stats),
+        readme_path,
+    )
+    readme_path.write_text(updated, encoding="utf-8")
+
+
+def _replace_generated_section(
+    readme: str, start_marker: str, end_marker: str, content: str, readme_path: Path
+) -> str:
+    if readme.count(start_marker) != 1 or readme.count(end_marker) != 1:
+        raise ValueError(f"Expected exactly one generated section marker pair in {readme_path}")
+
+    start = readme.index(start_marker) + len(start_marker)
+    end = readme.index(end_marker)
+    if end < start:
+        raise ValueError(f"Generated section markers are out of order in {readme_path}")
+
+    if readme.startswith("\r\n", start):
+        start += 2
+    elif readme.startswith("\n", start):
+        start += 1
+
+    if readme[:end].endswith("\r\n"):
+        end -= 2
+    elif readme[:end].endswith("\n"):
+        end -= 1
+
+    return readme[:start] + content + readme[end:]
 
 
 def _table(rows, headers):
@@ -262,6 +386,8 @@ def main():
     CARD_DIR.mkdir(parents=True, exist_ok=True)
     (CARD_DIR / "README.md").write_text(md, encoding="utf-8")
     logger.info("card -> %s (%d chars)", CARD_DIR / "README.md", len(md))
+    update_root_readme(stats)
+    logger.info("updated root README findings")
 
 
 if __name__ == "__main__":

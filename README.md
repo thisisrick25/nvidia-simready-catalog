@@ -1,7 +1,7 @@
 # SimReady Catalog
 
 NVIDIA's [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) is a
-489.68 GB dataset of 2,677 simulation-ready 3D models for robotics and Physical AI.
+<!-- generated-dataset-summary:start -->489.68 GB dataset of 2,677 simulation-ready 3D models for robotics and Physical AI.<!-- generated-dataset-summary:end -->
 Every asset ships with tuned physics (mass, inertia, collision shapes), PBR materials,
 and engine-specific variants for PhysX, MuJoCo, and Newton. The dataset is released
 under CC-BY-4.0 -- but as of this writing, NVIDIA ships no dataset card, no summary
@@ -25,20 +25,16 @@ HuggingFace.
 
 ## Key Findings
 
-- **2,677 assets** across **14 taxonomy groups** (common_assets, props_food,
-  props_isaac, omniverse, props_warehouse, and 9 others)
-- **183,394 files** totaling 489.68 GB, but the pipeline only needs ~300 MB of
-  `.usda` text payloads to extract everything
-- Every successfully parsed asset has **PhysX, MuJoCo, and Newton** physics variants
-  (2,669 of 2,677; the remaining 8 have no payload files)
-- **5 articulated assets** with joints and motors
-- Median mass **0.92 kg**; 22 outliers exceed 5,000 kg (up to ~952,000 kg for a
-  warehouse module) -- almost certainly authoring defects in NVIDIA's source USD
-- **55.6% validation pass rate** across FET features; top failing requirements are
-  RB.MB.001, AA.001, and VM.MDL.001
-- Deploy dates span **2026-10-08 to 2026-10-29**, with the bulk (2,138 assets)
-  packaged on 2026-10-09
+<!-- generated-key-findings:start -->
+- **2,677 assets** across **14 taxonomy groups**
+- **183,394 files** totaling 489.68 GB
+- Physics variants: **PhysX 2,669**, **MuJoCo 2,669**, **Newton 2,669**; **8 assets** have no payload files
+- **5 articulated assets**
+- Median mass **0.923211 kg**; 22 exceed 5,000 kg
+- **55.6% validation pass rate** across FET features; top failing requirements are RB.MB.001, AA.001, VM.MDL.001
+- Deploy dates span **2026-10-08 to 2026-10-29**, with the bulk (2,138 assets) packaged on 2026-10-09
 - Licensed **CC-BY-4.0**
+<!-- generated-key-findings:end -->
 
 ## Quick Start
 
