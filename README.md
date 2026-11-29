@@ -1,6 +1,6 @@
 # SimReady Catalog
 
-NVIDIA's [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) is a <!-- generated-dataset-summary:start -->489.68 GB dataset of 2,677 simulation-ready 3D models for robotics and Physical AI.<!-- generated-dataset-summary:end -->
+NVIDIA's [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) is a <!-- generated-dataset-summary:start -->517.85 GB dataset of 2,919 simulation-ready 3D models for robotics and Physical AI.<!-- generated-dataset-summary:end -->
 Every asset ships with tuned physics (mass, inertia, collision shapes), PBR materials,
 and engine-specific variants for PhysX, MuJoCo, and Newton. The dataset is released
 under CC-BY-4.0 -- but as of this writing, NVIDIA ships no dataset card, no summary
@@ -25,13 +25,13 @@ HuggingFace.
 ## Key Findings
 
 <!-- generated-key-findings:start -->
-- **2,677 assets** across **14 taxonomy groups**
-- **183,394 files** totaling 489.68 GB
-- Physics variants: **PhysX 2,669**, **MuJoCo 2,669**, **Newton 2,669**; **8 assets** have no payload files
+- **2,919 assets** across **113 taxonomy groups**
+- **193,453 files** totaling 517.85 GB
+- Physics variants: **PhysX 2,911**, **MuJoCo 2,911**, **Newton 2,911**; **8 assets** have no payload files
 - **5 articulated assets**
-- Median mass **0.923211 kg**; 22 exceed 5,000 kg
+- Median mass **0.89697 kg**; 33 exceed 5,000 kg
 - **55.6% validation pass rate** across FET features; top failing requirements are RB.MB.001, AA.001, VM.MDL.001
-- Deploy dates span **2026-10-08 to 2026-10-29**, with the bulk (2,138 assets) packaged on 2026-10-09
+- Deploy dates span **2026-10-08 to 2026-11-19**, with the bulk (2,137 assets) packaged on 2026-10-09
 - Licensed **CC-BY-4.0**
 <!-- generated-key-findings:end -->
 
