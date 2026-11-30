@@ -1,28 +1,42 @@
-# SimReady Catalog
+# SimReady Catalog — Dataset Card & Explorer for NVIDIA SimReady Assets
 
 NVIDIA's [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) is a <!-- generated-dataset-summary:start -->517.85 GB dataset of 2,919 simulation-ready 3D models for robotics and Physical AI.<!-- generated-dataset-summary:end -->
 Every asset ships with tuned physics (mass, inertia, collision shapes), PBR materials,
 and engine-specific variants for PhysX, MuJoCo, and Newton. The dataset is released
-under CC-BY-4.0 -- but as of this writing, NVIDIA ships no dataset card, no summary
-statistics, and no documentation beyond the assets themselves.
+under CC-BY-4.0. As of this writing, **NVIDIA ships no dataset card, no summary
+statistics, and no documentation beyond the assets themselves.**
 
-This project fills that gap. A Python pipeline inventories the HuggingFace
-repo, selectively downloads the files needed for analysis and portal display,
-parses every asset's physics and validation metadata, and produces a full
-[HuggingFace dataset card](card/README.md), summary statistics, charts, an
-interactive [Next.js portal](portal/), and publishes everything to
-HuggingFace.
+**This project fills that gap by building a complete HuggingFace dataset card** — including
+summary statistics, charts, and an interactive explorer — and publishing it to HuggingFace.
 
-## Related Repositories
+## Dataset Card Purpose
+
+A **HuggingFace dataset card** provides essential metadata, statistics, and usage guidance for a dataset.
+NVIDIA's SimReady Assets dataset lacks one. This project produces a **full dataset card** in
+the HuggingFace format (Markdown + YAML frontmatter) and publishes it to:
+
+- **HF Dataset**: `thisisrick25/nvidia-simready-catalog` (dataset card + Parquet tables)
+- **HF Static Space**: `thisisrick25/nvidia-simready-catalog` (interactive explorer)
+- **HF Dataset Card (Markdown)**: `card/README.md` (rendered on HF Datasets hub)
+
+The dataset card includes:
+- **Dataset description & intended uses**
+- **Dataset composition**: asset counts, categories, sizes, physics variants
+- **Physics metadata**: mass statistics, rigid bodies, articulation, collision shapes
+- **Validation results**: SimReady Foundation FET feature pass/fail rates
+- **Usage examples**: Isaac Sim, usd-core Python, MuJoCo
+- **Citation (BibTeX)** and **license** (CC-BY-4.0)
+
+## Related Resources
 
 | Resource | Links |
 |----------|-------|
-| GitHub repository | [nvidia-simready-catalog](https://github.com/thisisrick25/nvidia-simready-catalog) |
-| HF Space | [Hugging Face](https://huggingface.co/spaces/thisisrick25/nvidia-simready-catalog) · [Static site](https://thisisrick25-nvidia-simready-catalog.static.hf.space/) |
-| Project page | [swapnaneel.me](https://swapnaneel.me/projects/nvidia-simready-catalog) |
-| HF Dataset | [Catalog](https://huggingface.co/datasets/thisisrick25/nvidia-simready-catalog) · [NVIDIA source](https://huggingface.co/datasets/nvidia/simready-assets) |
-| SimReady Foundation | [GitHub](https://github.com/NVIDIA/simready-foundation) |
-| Isaac Sim | [NVIDIA Developer](https://developer.nvidia.com/isaac/sim) |
+| **Dataset Card (HF)** | [thisisrick25/nvidia-simready-catalog](https://huggingface.co/datasets/thisisrick25/nvidia-simready-catalog) |
+| **Interactive Explorer (HF Space)** | [thisisrick25/nvidia-simready-catalog](https://huggingface.co/spaces/thisisrick25/nvidia-simready-catalog) · [Static](https://thisisrick25-nvidia-simready-catalog.static.hf.space/) |
+| **GitHub Repository** | [thisisrick25/nvidia-simready-catalog](https://github.com/thisisrick25/nvidia-simready-catalog) |
+| **Source Dataset** | [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) |
+| **SimReady Foundation** | [GitHub](https://github.com/NVIDIA/simready-foundation) |
+| **Isaac Sim** | [NVIDIA Developer](https://developer.nvidia.com/isaac/sim) |
 
 ## Key Findings
 
@@ -36,6 +50,21 @@ HuggingFace.
 - Deploy dates span **2026-10-08 to 2026-11-19**, with the bulk (2,137 assets) packaged on 2026-10-09
 - Licensed **CC-BY-4.0**
 <!-- generated-key-findings:end -->
+
+## Dataset Card Artifacts Produced
+
+Running the pipeline generates these **dataset card artifacts**:
+
+| Output | Description |
+|--------|-------------|
+| `card/README.md` | **Rendered HuggingFace dataset card** (Markdown + YAML frontmatter) — published to HF Datasets |
+| `card/assets/*.png` | **6 charts**: categories, mass, sizes, variants, validation, growth — embedded in dataset card |
+| `data/assets.parquet` | One row per asset with 35+ columns of metadata |
+| `data/meshes.parquet` | Per-mesh physics (mass, inertia, collision shape) |
+| `data/materials.parquet` | Per-material shader class and semantic tokens |
+| `data/validation.parquet` | Per-feature validation pass/fail results |
+| `data/stats.json` | Aggregated statistics for the whole dataset |
+| `portal/public/data/*.json` | Browser-sized JSON exports for the interactive explorer |
 
 ## Quick Start
 
@@ -57,89 +86,9 @@ You can also skip stages you've already run:
 python -m pipeline.run_all --skip-inventory --skip-fetch
 ```
 
-**What you get:**
+## Pipeline Overview
 
-| Output | Description |
-|--------|-------------|
-| `data/assets.parquet` | One row per asset with metadata |
-| `data/meshes.parquet` | Per-mesh physics (mass, inertia, collision shape) |
-| `data/materials.parquet` | Per-material shader class and semantic tokens |
-| `data/validation.parquet` | Per-feature validation pass/fail results |
-| `data/stats.json` | Aggregated statistics for the whole dataset |
-| `card/README.md` | Rendered HuggingFace dataset card |
-| `card/assets/*.png` | Generated charts (categories, mass, sizes, variants, validation, growth) |
-
-## Portal (Next.js)
-
-The Next.js portal (`portal/`) is the default interactive dashboard for exploring the catalog:
-
-- **Overview tab**: KPI cards, mass/size histograms (log scale), variants bar chart, growth line chart, validation signal
-- **Assets tab**: searchable, filterable, sortable table with thumbnails; category multiselect, validation filter, articulated filter; click row for detail sheet
-- **Validation tab**: pass rates by feature (horizontal bar chart), top failing requirements table, assets with failures table
-- **About tab**: attribution and links
-
-Run locally:
-
-```bash
-cd portal && npm run dev
-```
-
-Or from repo root:
-
-```bash
-npm run portal
-```
-
-The portal reads JSON data from `portal/public/data/` (generated by the pipeline).
-
-The portal's static export is generated in Next.js's default `portal/out/`
-directory. Run `npm run build` from `portal/` (or `npm run portal:build` from
-the repository root) to generate it.
-
-## Portal (Gradio - Legacy)
-
-The Gradio portal (`portal/app.py`) provides an alternative dashboard with similar features. It carries its own copy of the data in `portal/data/` for HF Space deployment.
-
-Run locally:
-
-```bash
-python portal/app.py
-```
-
-For a fast smoke test that downloads only a handful of assets:
-
-```bash
-python -m pipeline.run_all --limit 5
-```
-
-You can also skip stages you've already run:
-
-```bash
-python -m pipeline.run_all --skip-inventory --skip-fetch
-```
-
-**What you get:**
-
-| Output | Description |
-|--------|-------------|
-| `data/assets.parquet` | One row per asset with metadata |
-| `data/meshes.parquet` | Per-mesh physics (mass, inertia, collision shape) |
-| `data/materials.parquet` | Per-material shader class and semantic tokens |
-| `data/validation.parquet` | Per-feature validation pass/fail results |
-| `data/stats.json` | Aggregated statistics for the whole dataset |
-| `card/README.md` | Rendered HuggingFace dataset card |
-| `card/assets/*.png` | Generated charts (categories, mass, sizes, variants, validation, growth) |
-
-## Architecture
-
-The pipeline parses USDA files with regular expressions rather than importing the
-`pxr` USD library, so the only dependencies are standard data-science packages
-(`pandas`, `matplotlib`, `pyarrow`). This keeps the install lightweight and avoids
-the heavy `usd-core` wheel. Binary USD enrichment via `pxr` is supported but optional.
-
-Each asset is extracted inside its own try/except -- one broken payload never crashes
-the run. The `parse_status` column tracks the outcome per asset: `ok`,
-`no_payloads`, `no_physics_payload`, or `parse_error`.
+The pipeline produces the **dataset card** as its primary output:
 
 ```mermaid
 graph TD
@@ -151,68 +100,73 @@ graph TD
     E --> G[build_card]
     D --> H[portal/public/data/*.json]
     
-    G --> I[HF Dataset<br/>thisisrick25/...]
+    G --> I[HF Dataset<br/>Dataset Card + Parquets]
     F --> I
     H --> I
     
-    G --> J[HF Static Space<br/>*.static.hf.space]
+    G --> J[HF Static Space<br/>Interactive Explorer]
     H --> J
-    
-    H --> K[Vercel Deploy<br/>catalog.swapnaneel.me]
-    K --> L[Next.js SSR]
     
     style I fill:#ff6b6b,color:#fff
     style J fill:#ff6b6b,color:#fff
-    style K fill:#000,color:#fff
-    style L fill:#000,color:#fff
 ```
 
-## Project Structure
+**Stage 6 (`build_card.py`)** is where the dataset card is rendered — it reads `stats.json` and chart PNGs,
+produces `card/README.md` with YAML frontmatter, and embeds all 6 charts.
 
+## Portal (Next.js) — Interactive Explorer for the Dataset Card
+
+The Next.js portal (`portal/`) is the **interactive explorer for the dataset card**, deployed as a Hugging Face Static Space:
+
+- **Overview tab**: KPI cards, mass/size histograms (log scale), variants bar chart, growth line chart, validation signal
+- **Assets tab**: searchable, filterable, sortable table with thumbnails; category multiselect, validation filter, articulated filter; click row for detail sheet
+- **Validation tab**: pass rates by feature (horizontal bar chart), top failing requirements table, assets with failures table
+- **About tab**: attribution, dataset card links, and citation
+
+Run locally:
+```bash
+cd portal && npm run dev
 ```
-simready-catalog/
-├── pipeline/              # Analysis pipeline (<!-- generated-pipeline-module-count:start -->14<!-- generated-pipeline-module-count:end --> modules)
-│   ├── config.py          # Paths, HF repo ID, constants
-│   ├── run_all.py         # Orchestrator (--limit, --skip-inventory, --skip-fetch)
-│   ├── inventory.py       # Stage 1: file inventory from HF tree API
-│   ├── fetch.py           # Stage 2: selective download via snapshot_download
-│   ├── extract.py         # Stage 3: parse assets → Parquet tables
-│   ├── parse_usda.py      # Regex-based USDA text parser
-│   ├── parse_usdc.py      # Optional binary USD parser (needs pxr)
-│   ├── parse_packaging.py # Packaging JSON parser
-│   ├── aggregate.py       # Stage 4: summary statistics → stats.json
-│   ├── charts.py          # Stage 5: matplotlib chart generation
-│   ├── build_card.py      # Stage 6: render HF dataset card
-│   └── publish.py         # Stage 7: upload to HuggingFace
-├── portal/                # Existing Gradio Space
-│   ├── app.py             # Dashboard UI
-│   └── data/              # Self-contained data copy for HF Space deployment
-├── portal/                # Next.js dashboard and Hugging Face Static Space
-│   ├── app/               # Dashboard UI and styles
-│   └── public/data/       # Browser-sized catalog exports
-├── card/                  # Generated dataset card + chart images
-├── tests/                 # pytest suite with real fixtures
-├── data/                  # Pipeline output (gitignored, regenerable)
-└── pyproject.toml         # dependencies and project metadata
+Or from repo root:
+```bash
+npm run portal
 ```
+
+The portal reads JSON data from `portal/public/data/` (generated by the pipeline export stage).
+The static export is generated in Next.js's default `portal/out/` directory.
+Run `npm run build` from `portal/` (or `npm run portal:build` from the repository root) to generate it.
+
+The portal's static export is committed to this directory so the HF Static Space can serve it directly.
+The JSON source data lives in `public/data/` and is copied into the export's `/data/` path.
+
+## Architecture
+
+The pipeline parses USDA files with regular expressions rather than importing the
+`pxr` USD library, so the only dependencies are standard data-science packages
+(`pandas`, `matplotlib`, `pyarrow`). This keeps the install lightweight and avoids
+the heavy `usd-core` wheel. Binary USD enrichment via `pxr` is supported but optional.
+
+Each asset is extracted inside its own try/except; one broken payload never crashes
+the run. The `parse_status` column tracks the outcome per asset: `ok`,
+`no_payloads`, `no_physics_payload`, or `parse_error`.
 
 ## Pipeline Deep Dive
 
-### Stage 1 -- Inventory
+### Stage 1: Inventory
 
 <!-- generated-inventory-summary:start -->
-`inventory.py` calls the HuggingFace tree API to list every file in the dataset repo without downloading anything. Each of the **183,394 files** is classified by kind (payload_usda, packaging_json, thumbnail, texture, geometry, metadata, etc.) and written to `data/inventory.parquet`.
+`inventory.py` calls the HuggingFace tree API to list every file in the dataset repo without downloading anything. Each of the **193,453 files** is classified by kind (payload_usda, packaging_json, thumbnail, texture, geometry, metadata, etc.) and written to `data/inventory.parquet`.
 <!-- generated-inventory-summary:end -->
 
-### Stage 2 -- Fetch
+### Stage 2: Fetch
 
 `fetch.py` uses `huggingface_hub.snapshot_download()` with `allow_patterns` to pull
 only the files the pipeline needs: `.usda` payloads, `sm_*.usd` scene files,
 packaging JSONs, metadata, and thumbnails. This selectively downloads a subset
-instead of the full <!-- generated-fetch-size:start -->489.68 GB<!-- generated-fetch-size:end -->
+instead of the full <!-- generated-fetch-size:start -->517.85 GB<!-- generated-fetch-size:end -->
 dataset. The `--limit N` flag restricts the download to the first N assets for quick iteration.
 
-### Stage 3 -- Extract
+### Stage 3: Extract
 
 `extract.py` walks every downloaded asset directory and parses:
 
@@ -224,7 +178,7 @@ dataset. The `--limit N` flag restricts the download to the first N assets for q
 
 Output: Parquet tables (`assets`, `meshes`, `materials`, `validation`).
 
-### Stage 4 -- Aggregate
+### Stage 4: Aggregate
 
 `aggregate.py` reads the Parquet tables and computes summary statistics: asset counts,
 category distribution, variant coverage, articulation percentages, mass stats with
@@ -232,48 +186,36 @@ outlier flagging at the configured threshold, validation pass rates per FET feat
 top failing requirements, size distribution, and a growth timeline by deploy date.
 Output: `data/stats.json`.
 
-### Stage 5 -- Charts
+### Stage 5: Charts
 
 `charts.py` generates matplotlib PNGs in NVIDIA green (#76b900): category bar
 chart, mass histogram (log scale), size histogram (log scale), variant coverage,
 validation pass rates, and cumulative growth over time.
 
-### Stage 6 -- Build Card
+### Stage 6: Build Card (Dataset Card Rendering)
 
-`build_card.py` renders a full HuggingFace dataset card as Markdown with YAML front
+`build_card.py` renders a **full HuggingFace dataset card** as Markdown with YAML front
 matter, at-a-glance stats table, category breakdown, physics summary, heaviest/
 lightest asset tables, variant coverage, validation results, growth timeline, usage
 examples (Isaac Sim, usd-core Python, MuJoCo), BibTeX citation, and license info.
+Output: `card/README.md` with 6 embedded chart PNGs.
 
-### Stage 7 -- Publish
+### Stage 7: Publish
 
 `publish.py` uploads the generated artifacts to HuggingFace. It publishes the
-dataset card and Parquet tables as a HF dataset, and the Gradio portal as a
+dataset card and Parquet tables as a HF dataset, and the static portal as a
 HF Space. Requires a write-access `HF_TOKEN`.
 
 ```bash
 python -m pipeline.publish --namespace thisisrick25 --what both
 ```
 
-## Portal
+## Portal (Gradio - Legacy)
 
-The Gradio portal (`portal/app.py`) provides an interactive dashboard for
-exploring the catalog:
-
-- **Overview tab**: category distribution, mass histogram, variant coverage, and
-  cumulative growth charts
-- **Assets tab**: searchable, filterable table with category multiselect and text
-  search; columns include mass, rigid body count, articulation status, validation
-  results, and hotlinked thumbnails
-- **Validation tab**: pass rate per FET feature, list of failing assets, and
-  per-asset drilldown into failing requirements
-- **About tab**: attribution and links
-
-The portal carries its own copy of the data in `portal/data/` so it can be deployed
-as a standalone HuggingFace Space without the rest of the repo.
+The Gradio portal (`portal/app.py`) provides an alternative dashboard for
+exploring the catalog. It carries its own copy of the data in `portal/data/` for HF Space deployment.
 
 Run locally:
-
 ```bash
 python portal/app.py
 ```
@@ -298,7 +240,7 @@ mocks, so they exercise the actual parsing logic. No additional dependencies bey
 3. Run `pytest` and confirm all tests pass
 4. Open a pull request
 
-The `data/` directory is gitignored -- it is fully regenerable by running the
+The `data/` directory is gitignored and fully regenerable by running the
 pipeline. Do not commit generated data files.
 
 ## License
