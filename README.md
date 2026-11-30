@@ -6,8 +6,8 @@ and engine-specific variants for PhysX, MuJoCo, and Newton. The dataset is relea
 under CC-BY-4.0 -- but as of this writing, NVIDIA ships no dataset card, no summary
 statistics, and no documentation beyond the assets themselves.
 
-This project fills that gap. A seven-stage Python pipeline inventories the HuggingFace
-repo, selectively downloads only the small text payloads (~300 MB out of 490 GB),
+This project fills that gap. A Python pipeline inventories the HuggingFace
+repo, selectively downloads the files needed for analysis and portal display,
 parses every asset's physics and validation metadata, and produces a full
 [HuggingFace dataset card](card/README.md), summary statistics, charts, an
 interactive [Next.js portal](portal/), and publishes everything to
@@ -15,12 +15,14 @@ HuggingFace.
 
 ## Related Repositories
 
-- **GitHub repo:** [https://github.com/thisisrick25/nvidia-simready-catalog](https://github.com/thisisrick25/nvidia-simready-catalog)
-- **HF Space:** [https://huggingface.co/spaces/thisisrick25/nvidia-simready-catalog](https://huggingface.co/spaces/thisisrick25/nvidia-simready-catalog) · [https://thisisrick25-nvidia-simready-catalog.static.hf.space](https://thisisrick25-nvidia-simready-catalog.static.hf.space/) · [https://swapnaneel.me/projects/nvidia-simready-catalog](https://swapnaneel.me/projects/nvidia-simready-catalog)
-- **HF Dataset:** [https://huggingface.co/datasets/thisisrick25/nvidia-simready-catalog](https://huggingface.co/datasets/thisisrick25/nvidia-simready-catalog)
-- **HF Dataset (source):** [https://huggingface.co/datasets/nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets)
-- **SimReady Foundation:** [https://github.com/NVIDIA/simready-foundation](https://github.com/NVIDIA/simready-foundation)
-- **Isaac Sim:** [https://developer.nvidia.com/isaac/sim](https://developer.nvidia.com/isaac/sim)
+| Resource | Links |
+|----------|-------|
+| GitHub repository | [nvidia-simready-catalog](https://github.com/thisisrick25/nvidia-simready-catalog) |
+| HF Space | [Hugging Face](https://huggingface.co/spaces/thisisrick25/nvidia-simready-catalog) · [Static site](https://thisisrick25-nvidia-simready-catalog.static.hf.space/) |
+| Project page | [swapnaneel.me](https://swapnaneel.me/projects/nvidia-simready-catalog) |
+| HF Dataset | [Catalog](https://huggingface.co/datasets/thisisrick25/nvidia-simready-catalog) · [NVIDIA source](https://huggingface.co/datasets/nvidia/simready-assets) |
+| SimReady Foundation | [GitHub](https://github.com/NVIDIA/simready-foundation) |
+| Isaac Sim | [NVIDIA Developer](https://developer.nvidia.com/isaac/sim) |
 
 ## Key Findings
 
@@ -59,13 +61,13 @@ python -m pipeline.run_all --skip-inventory --skip-fetch
 
 | Output | Description |
 |--------|-------------|
-| `data/assets.parquet` | One row per asset with 35 columns of metadata |
+| `data/assets.parquet` | One row per asset with metadata |
 | `data/meshes.parquet` | Per-mesh physics (mass, inertia, collision shape) |
 | `data/materials.parquet` | Per-material shader class and semantic tokens |
 | `data/validation.parquet` | Per-feature validation pass/fail results |
 | `data/stats.json` | Aggregated statistics for the whole dataset |
 | `card/README.md` | Rendered HuggingFace dataset card |
-| `card/assets/*.png` | Six charts (categories, mass, sizes, variants, validation, growth) |
+| `card/assets/*.png` | Generated charts (categories, mass, sizes, variants, validation, growth) |
 
 ## Portal (Next.js)
 
@@ -120,13 +122,13 @@ python -m pipeline.run_all --skip-inventory --skip-fetch
 
 | Output | Description |
 |--------|-------------|
-| `data/assets.parquet` | One row per asset with 35 columns of metadata |
+| `data/assets.parquet` | One row per asset with metadata |
 | `data/meshes.parquet` | Per-mesh physics (mass, inertia, collision shape) |
 | `data/materials.parquet` | Per-material shader class and semantic tokens |
 | `data/validation.parquet` | Per-feature validation pass/fail results |
 | `data/stats.json` | Aggregated statistics for the whole dataset |
 | `card/README.md` | Rendered HuggingFace dataset card |
-| `card/assets/*.png` | Six charts (categories, mass, sizes, variants, validation, growth) |
+| `card/assets/*.png` | Generated charts (categories, mass, sizes, variants, validation, growth) |
 
 ## Architecture
 
@@ -142,10 +144,10 @@ the run. The `parse_status` column tracks the outcome per asset: `ok`,
 ```mermaid
 graph TD
     A[NVIDIA Dataset<br/>nvidia/simready-assets] --> B[inventory]
-    B --> C[fetch ~300MB]
-    C --> D[extract 4 Parquets]
+    B --> C[fetch selected payloads]
+    C --> D[extract Parquets]
     D --> E[aggregate stats.json]
-    E --> F[charts 6 PNGs]
+    E --> F[charts]
     E --> G[build_card]
     D --> H[portal/public/data/*.json]
     
@@ -169,12 +171,12 @@ graph TD
 
 ```
 simready-catalog/
-├── pipeline/              # 7-stage analysis pipeline (11 modules)
+├── pipeline/              # Analysis pipeline (<!-- generated-pipeline-module-count:start -->14<!-- generated-pipeline-module-count:end --> modules)
 │   ├── config.py          # Paths, HF repo ID, constants
 │   ├── run_all.py         # Orchestrator (--limit, --skip-inventory, --skip-fetch)
 │   ├── inventory.py       # Stage 1: file inventory from HF tree API
 │   ├── fetch.py           # Stage 2: selective download via snapshot_download
-│   ├── extract.py         # Stage 3: parse assets → 4 Parquet tables
+│   ├── extract.py         # Stage 3: parse assets → Parquet tables
 │   ├── parse_usda.py      # Regex-based USDA text parser
 │   ├── parse_usdc.py      # Optional binary USD parser (needs pxr)
 │   ├── parse_packaging.py # Packaging JSON parser
@@ -189,7 +191,7 @@ simready-catalog/
 │   ├── app/               # Dashboard UI and styles
 │   └── public/data/       # Browser-sized catalog exports
 ├── card/                  # Generated dataset card + chart images
-├── tests/                 # pytest suite (9 files, 26+ tests, real fixtures)
+├── tests/                 # pytest suite with real fixtures
 ├── data/                  # Pipeline output (gitignored, regenerable)
 └── pyproject.toml         # dependencies and project metadata
 ```
@@ -198,18 +200,17 @@ simready-catalog/
 
 ### Stage 1 -- Inventory
 
-`inventory.py` calls the HuggingFace tree API to list every file in the dataset repo
-without downloading anything. Each of the 183,394 files is classified by kind
-(payload_usda, packaging_json, thumbnail, texture, geometry, metadata, etc.) and
-written to `data/inventory.parquet`.
+<!-- generated-inventory-summary:start -->
+`inventory.py` calls the HuggingFace tree API to list every file in the dataset repo without downloading anything. Each of the **183,394 files** is classified by kind (payload_usda, packaging_json, thumbnail, texture, geometry, metadata, etc.) and written to `data/inventory.parquet`.
+<!-- generated-inventory-summary:end -->
 
 ### Stage 2 -- Fetch
 
 `fetch.py` uses `huggingface_hub.snapshot_download()` with `allow_patterns` to pull
 only the files the pipeline needs: `.usda` payloads, `sm_*.usd` scene files,
-packaging JSONs, metadata, and thumbnails. This brings down roughly 300 MB instead
-of the full 490 GB. The `--limit N` flag restricts the download to the first N
-assets for quick iteration.
+packaging JSONs, metadata, and thumbnails. This selectively downloads a subset
+instead of the full <!-- generated-fetch-size:start -->489.68 GB<!-- generated-fetch-size:end -->
+dataset. The `--limit N` flag restricts the download to the first N assets for quick iteration.
 
 ### Stage 3 -- Extract
 
@@ -221,19 +222,19 @@ assets for quick iteration.
 - **Packaging JSON**: license, package ID, deploy date, SHA-256 hashes
 - **Binary USD** (optional): `asset_info` from the default prim via `pxr.Usd`
 
-Output: four Parquet tables (`assets`, `meshes`, `materials`, `validation`).
+Output: Parquet tables (`assets`, `meshes`, `materials`, `validation`).
 
 ### Stage 4 -- Aggregate
 
-`aggregate.py` reads the four tables and computes summary statistics: asset counts,
+`aggregate.py` reads the Parquet tables and computes summary statistics: asset counts,
 category distribution, variant coverage, articulation percentages, mass stats with
-outlier flagging at the 5,000 kg threshold, validation pass rates per FET feature,
+outlier flagging at the configured threshold, validation pass rates per FET feature,
 top failing requirements, size distribution, and a growth timeline by deploy date.
 Output: `data/stats.json`.
 
 ### Stage 5 -- Charts
 
-`charts.py` generates six matplotlib PNGs in NVIDIA green (#76b900): category bar
+`charts.py` generates matplotlib PNGs in NVIDIA green (#76b900): category bar
 chart, mass histogram (log scale), size histogram (log scale), variant coverage,
 validation pass rates, and cumulative growth over time.
 
@@ -285,7 +286,7 @@ Run the full test suite from the repo root:
 pytest
 ```
 
-The test suite has 11 files with 39+ tests covering every pipeline stage. Tests use
+The test suite has <!-- generated-test-file-count:start -->12<!-- generated-test-file-count:end --> files covering every pipeline stage. Tests use
 real USDA and JSON fixtures (a banana asset) from `tests/fixtures/` rather than
 mocks, so they exercise the actual parsing logic. No additional dependencies beyond
 `pyproject.toml` are needed.

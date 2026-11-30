@@ -10,6 +10,14 @@ README_FINDINGS_START = "<!-- generated-key-findings:start -->"
 README_FINDINGS_END = "<!-- generated-key-findings:end -->"
 README_SUMMARY_START = "<!-- generated-dataset-summary:start -->"
 README_SUMMARY_END = "<!-- generated-dataset-summary:end -->"
+README_INVENTORY_START = "<!-- generated-inventory-summary:start -->"
+README_INVENTORY_END = "<!-- generated-inventory-summary:end -->"
+README_FETCH_SIZE_START = "<!-- generated-fetch-size:start -->"
+README_FETCH_SIZE_END = "<!-- generated-fetch-size:end -->"
+README_PIPELINE_MODULES_START = "<!-- generated-pipeline-module-count:start -->"
+README_PIPELINE_MODULES_END = "<!-- generated-pipeline-module-count:end -->"
+README_TEST_FILES_START = "<!-- generated-test-file-count:start -->"
+README_TEST_FILES_END = "<!-- generated-test-file-count:end -->"
 
 
 def _fmt_int(n):
@@ -22,6 +30,26 @@ def render_readme_summary(stats) -> str:
         f"{_fmt_int(stats.get('n_assets'))} simulation-ready 3D models "
         "for robotics and Physical AI."
     )
+
+
+def render_readme_inventory(stats) -> str:
+    return (
+        "`inventory.py` calls the HuggingFace tree API to list every file in the dataset repo "
+        "without downloading anything. Each of the "
+        f"**{_fmt_int(stats.get('n_files'))} files** is classified by kind "
+        "(payload_usda, packaging_json, thumbnail, texture, geometry, metadata, etc.) and "
+        "written to `data/inventory.parquet`."
+    )
+
+
+def _readme_project_counts(root: Path) -> tuple[int, int]:
+    pipeline_modules = sum(
+        1
+        for path in (root / "pipeline").glob("*.py")
+        if path.stem not in {"__init__", "__main__"}
+    )
+    test_files = sum(1 for _ in (root / "tests").glob("test_*.py"))
+    return pipeline_modules, test_files
 
 
 def render_readme_findings(stats) -> str:
@@ -106,6 +134,35 @@ def update_root_readme(stats, readme_path: Path | None = None) -> None:
         README_FINDINGS_START,
         README_FINDINGS_END,
         render_readme_findings(stats),
+        readme_path,
+    )
+    updated = _replace_generated_section(
+        updated,
+        README_INVENTORY_START,
+        README_INVENTORY_END,
+        render_readme_inventory(stats),
+        readme_path,
+    )
+    updated = _replace_generated_section(
+        updated,
+        README_FETCH_SIZE_START,
+        README_FETCH_SIZE_END,
+        f"{stats.get('total_size_gb', 0):g} GB",
+        readme_path,
+    )
+    pipeline_modules, test_files = _readme_project_counts(readme_path.parent)
+    updated = _replace_generated_section(
+        updated,
+        README_PIPELINE_MODULES_START,
+        README_PIPELINE_MODULES_END,
+        str(pipeline_modules),
+        readme_path,
+    )
+    updated = _replace_generated_section(
+        updated,
+        README_TEST_FILES_START,
+        README_TEST_FILES_END,
+        str(test_files),
         readme_path,
     )
     readme_path.write_text(updated, encoding="utf-8")

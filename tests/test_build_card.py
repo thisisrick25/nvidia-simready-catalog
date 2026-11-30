@@ -1,10 +1,19 @@
 from pipeline.build_card import (
+    README_FETCH_SIZE_END,
+    README_FETCH_SIZE_START,
     README_FINDINGS_END,
     README_FINDINGS_START,
+    README_INVENTORY_END,
+    README_INVENTORY_START,
+    README_PIPELINE_MODULES_END,
+    README_PIPELINE_MODULES_START,
     README_SUMMARY_END,
     README_SUMMARY_START,
+    README_TEST_FILES_END,
+    README_TEST_FILES_START,
     render_card,
     render_readme_findings,
+    render_readme_inventory,
     render_readme_summary,
     update_root_readme,
 )
@@ -91,10 +100,24 @@ def test_render_readme_summary_uses_current_stats():
     )
 
 
+def test_render_readme_inventory_uses_current_file_count():
+    assert "**40,000 files**" in render_readme_inventory(_stats())
+
+
 def test_update_root_readme_replaces_only_generated_section(tmp_path):
     readme_path = tmp_path / "README.md"
+    (tmp_path / "pipeline").mkdir()
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "pipeline" / "one.py").touch()
+    (tmp_path / "pipeline" / "two.py").touch()
+    (tmp_path / "tests" / "test_one.py").touch()
     readme_path.write_text(
         f"Intro\n{README_SUMMARY_START}old summary{README_SUMMARY_END}\n\n"
+        f"{README_INVENTORY_START}old inventory{README_INVENTORY_END}\n"
+        f"full dataset: {README_FETCH_SIZE_START}old size{README_FETCH_SIZE_END}\n"
+        f"pipeline modules: {README_PIPELINE_MODULES_START}old modules"
+        f"{README_PIPELINE_MODULES_END}\n"
+        f"test files: {README_TEST_FILES_START}old tests{README_TEST_FILES_END}\n"
         f"## Key Findings\n{README_FINDINGS_START}\nold findings\n"
         f"{README_FINDINGS_END}\n\n## Next section\nKeep this.\n",
         encoding="utf-8",
@@ -105,6 +128,10 @@ def test_update_root_readme_replaces_only_generated_section(tmp_path):
 
     assert "old summary" not in updated
     assert "472 GB dataset of 2,576 simulation-ready 3D models" in updated
+    assert "**40,000 files**" in updated
+    assert f"full dataset: {README_FETCH_SIZE_START}472 GB" in updated
+    assert f"pipeline modules: {README_PIPELINE_MODULES_START}2" in updated
+    assert f"test files: {README_TEST_FILES_START}1" in updated
     assert "old findings" not in updated
     assert "**2,576 assets** across **12 taxonomy groups**" in updated
     assert "## Next section\nKeep this." in updated
