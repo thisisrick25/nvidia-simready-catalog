@@ -5,8 +5,9 @@ import { Analytics } from '@vercel/analytics/react'
 import Script from 'next/script'
 
 export const metadata: Metadata = {
-  title: "SimReady Explorer",
-  description: "A catalog of NVIDIA SimReady assets and validation results.",
+  title: "NVIDIA SimReady Assets | Community Dataset Card",
+  description:
+    "A community-built dataset card for NVIDIA SimReady Assets, with interactive asset, physics, and validation details.",
   metadataBase: new URL("https://swapnaneel.me"),
   alternates: {
     canonical: "/projects/nvidia-simready-catalog",

@@ -9,7 +9,7 @@ export default function NotFound() {
         href="/"
         className="mt-4 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary hover:underline"
       >
-        Back to catalog
+        Back to dataset card
       </Link>
     </div>
   );

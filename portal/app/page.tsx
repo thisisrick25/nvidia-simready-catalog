@@ -526,9 +526,9 @@ function Overview({ onNavigate }: { onNavigate: (view: View) => void }) {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
-          label="Assets indexed"
+          label="Assets documented"
           value={formatNumber(stats.n_assets)}
-          note="complete catalog"
+          note="dataset card coverage"
         />
         <KpiCard
           label="Dataset volume"
@@ -576,7 +576,7 @@ function Overview({ onNavigate }: { onNavigate: (view: View) => void }) {
           <VariantsChart />
         </SectionCard>
 
-        <SectionCard title="Catalog growth" description="Cumulative assets by packaging date">
+        <SectionCard title="Dataset growth" description="Cumulative assets by packaging date">
           <GrowthChart />
         </SectionCard>
       </div>
@@ -630,7 +630,7 @@ function ValidationView() {
         </TabsList>
 
         <TabsContent value="rates" className="mt-4">
-          <SectionCard title="Validation pass rates" description="Feature-level results across the catalog">
+          <SectionCard title="Validation pass rates" description="Feature-level results for NVIDIA SimReady Assets">
             <ValidationPassRatesChart />
           </SectionCard>
         </TabsContent>
@@ -1134,9 +1134,14 @@ function AssetDetailSheet({ asset, onClose }: { asset: Asset; onClose: () => voi
 function About() {
   return (
     <div className="max-w-3xl space-y-6">
-      <SectionCard title="About this catalog" description="Community-built catalog for NVIDIA SimReady Assets">
+      <SectionCard
+        title="About this dataset card"
+        description="A community-built reference and interactive explorer for NVIDIA SimReady Assets"
+      >
         <p className="text-sm text-muted-foreground mb-4">
-          This portal indexes NVIDIA SimReady Assets with physics, packaging, conformance, and validation metadata.
+          This project fills the dataset&apos;s documentation gap with a reproducible community dataset card.
+          It summarizes the assets and documents their physics, packaging, conformance, and validation
+          metadata. Use the explorer to search assets and inspect those details.
         </p>
         <p className="text-sm text-muted-foreground mb-4">
           The underlying assets are © NVIDIA Corporation, licensed{" "}
@@ -1147,9 +1152,15 @@ function About() {
         </p>
         <div className="space-y-2 text-sm text-muted-foreground">
           <p>
-            <strong>Data catalog and pipeline:</strong>{" "}
-            <a href="https://github.com/nvidia/simready-assets" className="underline hover:text-foreground" target="_blank">
-              Companion dataset
+            <strong>Dataset card and tables:</strong>{" "}
+            <a href="https://huggingface.co/datasets/thisisrick25/nvidia-simready-catalog" className="underline hover:text-foreground" target="_blank">
+              Companion Hugging Face dataset
+            </a>
+          </p>
+          <p>
+            <strong>Project source and pipeline:</strong>{" "}
+            <a href="https://github.com/thisisrick25/nvidia-simready-catalog" className="underline hover:text-foreground" target="_blank">
+              GitHub repository
             </a>
           </p>
           <p>
@@ -1167,12 +1178,12 @@ function About() {
           target="_blank"
           className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline mt-4"
         >
-          Open the dataset
+          Open NVIDIA&apos;s source dataset
           <ExternalLink className="h-4 w-4" />
         </a>
       </SectionCard>
 
-      <SectionCard title="Data snapshot" description={`Catalog data as of ${stats.as_of}`}>
+      <SectionCard title="Dataset card snapshot" description={`Data as of ${stats.as_of}`}>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
           <dt className="text-muted-foreground">Assets</dt>
           <dd className="font-mono tabular-nums">{formatNumber(stats.n_assets)}</dd>
@@ -1212,7 +1223,7 @@ export default function Home() {
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold text-lg">
                   S
                 </div>
-                <span className="font-semibold">SimReady Explorer</span>
+                <span className="font-semibold">SimReady Dataset Card</span>
               </div>
             </div>
             <nav className="flex-1 p-4 space-y-1" aria-label="Main navigation">
@@ -1234,7 +1245,7 @@ export default function Home() {
               ))}
               <Separator className="my-4" />
               <div className="text-xs text-muted-foreground px-2">
-                Catalog snapshot
+                Dataset snapshot
               </div>
               <div className="font-mono tabular-nums text-sm px-2">{stats.as_of}</div>
               <a
@@ -1253,18 +1264,18 @@ export default function Home() {
               <div className="flex h-16 items-center justify-between px-6">
                 <div>
                   <p className="text-xs text-muted-foreground uppercase tracking-wide">
-                    SimReady catalog
+                    NVIDIA SimReady Assets
                   </p>
                   <h1 className="text-xl font-semibold">
                     {view === "overview"
-                      ? "Catalog overview"
+                      ? "Dataset card overview"
                       : view.charAt(0).toUpperCase() + view.slice(1)}
                   </h1>
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant="secondary" className="gap-1">
                     <Activity className="h-3 w-3" />
-                    Catalog ready
+                    Community dataset card
                   </Badge>
                   <a
                     href="https://huggingface.co/datasets/nvidia/simready-assets"
