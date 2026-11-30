@@ -11,7 +11,7 @@ short_description: Interactive explorer for the SimReady Dataset Card (NVIDIA Si
 
 # SimReady Dataset Card — Interactive Explorer
 
-**This is the interactive explorer for the SimReady Dataset Card**, built for
+**This is the interactive explorer for the SimReady Dataset Card**, for
 [NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets).
 
 ## What is the SimReady Dataset Card?
