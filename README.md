@@ -245,11 +245,18 @@ mocks, so they exercise the actual parsing logic. No additional dependencies bey
 The `data/` directory is gitignored and fully regenerable by running the
 pipeline. Do not commit generated data files.
 
-## License
+## License and attribution
 
-The upstream NVIDIA SimReady Assets dataset is licensed
-[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+Original source code in this repository—including the pipeline, portal application,
+tests, and configuration—is licensed under the [MIT License](LICENSE).
 
-All statistics and outputs produced by this project are derived from that dataset and
-carry the same attribution requirement. See the
-[generated dataset card](card/README.md) for full attribution and citation details.
+[NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) ©
+NVIDIA Corporation is licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+The upstream assets, thumbnails, and metadata, together with derived catalog content
+such as dataset cards, charts, statistics, and Parquet/JSON exports, retain CC BY 4.0
+terms. See [LICENSE-DATA](LICENSE-DATA) for the data license and attribution notice.
+
+This project catalogs, parses, aggregates, visualizes, and presents upstream material;
+these changes do not imply endorsement by NVIDIA. Third-party dependencies and
+trademarks retain their respective licenses and rights.

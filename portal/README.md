@@ -5,7 +5,7 @@ colorFrom: green
 colorTo: yellow
 sdk: static
 pinned: false
-license: cc-by-4.0
+license: mit
 short_description: Interactive explorer for the SimReady Dataset Card (NVIDIA SimReady Assets)
 ---
 
@@ -68,4 +68,17 @@ The JSON source data lives in `public/data/` and is copied into the export's `/d
 - **SimReady Foundation:** https://github.com/NVIDIA/simready-foundation
 - **Isaac Sim:** https://developer.nvidia.com/isaac/sim
 
-Assets © NVIDIA Corporation, CC-BY-4.0.
+## License and attribution
+
+The explorer's original application code is licensed under the
+[MIT License](https://github.com/thisisrick25/nvidia-simready-catalog/blob/main/LICENSE).
+
+[NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) ©
+NVIDIA Corporation is licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+Upstream assets, thumbnails, and metadata, together with derived catalog data,
+statistics, charts, and dataset-card content, retain CC BY 4.0 terms. See the project's
+[data license and attribution notice](https://github.com/thisisrick25/nvidia-simready-catalog/blob/main/LICENSE-DATA).
+
+This explorer catalogs, parses, aggregates, visualizes, and presents upstream material;
+these changes do not imply endorsement by NVIDIA.

@@ -1,0 +1,34 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+This license applies to the upstream NVIDIA SimReady Assets, including their
+models, textures, thumbnails, and metadata, and to catalog content derived from
+them, including dataset cards, charts, statistics, and Parquet/JSON exports.
+
+It does not apply to this project's original source code, which is licensed
+under the MIT License. See the LICENSE file for the code license.
+
+Source dataset:
+https://huggingface.co/datasets/nvidia/simready-assets
+
+License:
+https://creativecommons.org/licenses/by/4.0/
+
+Legal code:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution notice:
+
+NVIDIA SimReady Assets © NVIDIA Corporation, licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0). This catalog contains independently
+generated analysis and transformations of the upstream dataset and its
+metadata. Changes consist of cataloging, parsing, aggregation, visualization,
+and presentation. No endorsement by NVIDIA is implied.
+
+When sharing or adapting the licensed material, provide appropriate credit,
+link to the source dataset and license, indicate changes made, and do not imply
+endorsement by NVIDIA. Do not apply legal terms or technological measures that
+restrict others from exercising the permissions granted by CC BY 4.0.
+
+Third-party dependencies and trademarks retain their respective licenses and
+rights. CC BY 4.0 does not necessarily grant permissions for publicity,
+privacy, moral, patent, or trademark rights.

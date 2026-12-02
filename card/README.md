@@ -212,7 +212,7 @@ for prim in stage.Traverse():
 
 ## License & attribution
 
-The assets are © NVIDIA Corporation, licensed [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). When using assets (or derived data such as this catalog), credit "NVIDIA SimReady Assets" and link to https://huggingface.co/datasets/nvidia/simready-assets.
+[NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) © NVIDIA Corporation is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). This independently generated card and its tables, statistics, and charts catalog, parse, aggregate, and visualize the upstream material. When sharing or adapting the assets or derived catalog content, credit "NVIDIA SimReady Assets," link to the source dataset and license, indicate changes made, and do not imply endorsement by NVIDIA.
 
 ## Citation
 
