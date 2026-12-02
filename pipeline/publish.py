@@ -34,6 +34,12 @@ def publish_dataset(namespace: str, api: HfApi) -> str:
         repo_id=repo_id,
         repo_type="dataset",
     )
+    api.upload_file(
+        path_or_fileobj=str(ROOT / "LICENSE-DATA"),
+        path_in_repo="LICENSE",
+        repo_id=repo_id,
+        repo_type="dataset",
+    )
     api.upload_folder(
         folder_path=str(CARD_DIR / "assets"),
         repo_id=repo_id,

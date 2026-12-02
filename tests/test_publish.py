@@ -10,11 +10,16 @@ def test_publish_dataset_creates_repo_and_uploads():
     api.create_repo.assert_called_once_with(
         "myns/nvidia-simready-catalog", repo_type="dataset", exist_ok=True,
     )
-    api.upload_file.assert_called_once()
-    api.upload_folder.assert_called_once()
-    call_kw = api.upload_folder.call_args
-    assert call_kw.kwargs["repo_type"] == "dataset"
-    assert "*.parquet" in call_kw.kwargs["allow_patterns"]
+    assert api.upload_file.call_count == 2
+    calls = api.upload_file.call_args_list
+    assert calls[0].kwargs["path_in_repo"] == "README.md"
+    assert calls[1].kwargs["path_in_repo"] == "LICENSE"
+    assert api.upload_folder.call_count == 2
+    folder_calls = api.upload_folder.call_args_list
+    assert folder_calls[0].kwargs["path_in_repo"] == "assets"
+    assert folder_calls[1].kwargs["allow_patterns"] == ["*.parquet", "stats.json"]
+    for c in folder_calls:
+        assert c.kwargs["repo_type"] == "dataset"
 
 
 def test_publish_space_creates_repo_and_uploads():
