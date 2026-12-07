@@ -871,11 +871,13 @@ export function SpreadsSecondary({
                 <div className="body-cols">
                   <div>
                     <p>
-                      This 8×8 matrix computes exact pass rates (%) across{" "}
-                      {kpis ? fmt(kpis.validationChecksCount) : "—"} rows in
-                      validation.json. Neutral and PhysX base features (FET003)
-                      achieve near-universal compliance, while FET001_NEUTRAL
-                      stalls due to asset-alignment rule AA.001.
+                      The matrix summarizes pass rates from{" "}
+                      {kpis ? fmt(kpis.validationChecksCount) : "—"} validation
+                      rows across 8 domains: seven feature checks plus an
+                      overall score. Neutral and PhysX base features (FET003)
+                      have near-universal compliance, while the FET001 neutral
+                      check has lower pass rates, largely due to asset-alignment
+                      rule AA.001.
                     </p>
                   </div>
                   <div>
@@ -1111,7 +1113,7 @@ export function SpreadsSecondary({
 
                   <FigureCaption
                     fig="FIG. 07"
-                    caption="Interactive 8×8 matrix heatmap of Robotics-Prop validation pass rates (%) across 8 domains and 7 features with column sorting and threshold filtering."
+                    caption="Robotics-Prop pass rates across 8 domains, with 7 feature checks plus an overall score; sort columns or filter by threshold."
                     cols={[
                       { label: "Domain", num: false },
                       ...exposureHeatmap.cols.map((c) => ({
@@ -1879,34 +1881,34 @@ export function SpreadsSecondary({
               <p className="kicker">09 — Size Correlation</p>
               <h2 className="headline-h2" id="h09" tabIndex={-1}>
                 <span className="line">
-                  <span className="line-inner">Texture weight</span>
+                  <span className="line-inner">Texture size</span>
                 </span>
                 <span className="line">
-                  <span className="line-inner">predicts package</span>
+                  <span className="line-inner">tracks total</span>
                 </span>
                 <span className="line">
-                  <span className="line-inner">
-                    size with {ols ? `R² ${fmt(ols.r2, 2)}` : "OLS"}.
-                  </span>
+                  <span className="line-inner">package size.</span>
                 </span>
               </h2>
               <hr className="rule-strong" />
               <div className="body-cols">
                 <div>
                   <p>
-                    Plotting {pricingScatter?.deals.length || 40} representative
-                    assets sampled across five simulation domains exposes why
-                    packages vary across download tiers. Each 1 MB of PBR
-                    textures drives{" "}
+                    For the {pricingScatter?.deals.length || 40} assets in the
+                    current selection, texture size closely tracks total
+                    download size (R² = {ols ? fmt(ols.r2, 2) : "—"}).
+                    Each additional 1 MB of PBR textures is associated with
+                    about{" "}
                     <strong>
                       {ols ? `${fmt(Math.abs(ols.slope), 1)} MB` : "—"}
                     </strong>{" "}
-                    of total asset download footprint.
+                    of total asset size in this sample.
                   </p>
                   <p>
-                    Because SimReady assets ship matching DCC source textures
-                    inside source_assets/, texture bloat doubles repository
-                    size—independent of mesh polygon complexity.
+                    Many assets include both rendered textures and matching DCC
+                    source textures in source_assets/. Together, these files
+                    contribute substantially to repository size; mesh polygon
+                    count alone does not capture that storage.
                   </p>
                 </div>
                 <div>

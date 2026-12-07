@@ -217,7 +217,9 @@ export function TopBandAndControls({
             <span className="logotype logotype--band">
               <span className="logotype-brand">simready</span>
               <span className="logotype-rule" />
-              <span className="logotype-title">NVIDIA OpenUSD Catalog</span>
+              <span className="logotype-title">
+                NVIDIA OpenUSD Asset Explorer
+              </span>
               <span className="logotype-year">2026</span>
             </span>
           </div>

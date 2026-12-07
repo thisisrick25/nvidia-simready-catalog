@@ -423,7 +423,9 @@ export function SpreadsPrimary({
               <span className="logotype logotype--hero">
                 <span className="logotype-brand">simready</span>
                 <span className="logotype-rule" />
-                <span className="logotype-title">NVIDIA OpenUSD Catalog</span>
+                <span className="logotype-title">
+                  NVIDIA OpenUSD Asset Explorer
+                </span>
                 <span className="logotype-year">
                   {data ? data.asOf : "Loading…"}
                 </span>
@@ -454,14 +456,14 @@ export function SpreadsPrimary({
               </div>
               <hr className="rule-strong" style={{ margin: 0 }} />
               <p className="lede">
-                An interactive visual audit of the community catalog for NVIDIA’s
-                SimReady Assets dataset—spanning{" "}
+                Independent explorer for NVIDIA’s SimReady Assets:{" "}
                 {kpis ? kpis.totalSizeGb : "—"} GB,{" "}
                 {kpis ? fmt(kpis.nFiles) : "—"} files,{" "}
                 {kpis ? fmt(kpis.collisionMeshCount) : "—"} collision meshes,
                 and {kpis ? fmt(kpis.validationChecksCount) : "—"}{" "}
-                Robotics-Prop validation checks across PhysX, MuJoCo, and Newton
-                physics engines.
+                Robotics-Prop validation checks across the PhysX, MuJoCo, and
+                Newton engines. {kpis ? fmt(kpis.nNoPayloads) : "—"} entries
+                have no packaging payload.
               </p>
             </div>
 
@@ -757,7 +759,7 @@ export function SpreadsPrimary({
                         Storage composition by payload layer
                       </title>
                       <desc id="stackDesc">
-                        Horizontal 100% stacked bar across Textures, Source DCC,
+                        Horizontal 100% stacked bar across Textures, Source files,
                         Geometry, Thumbs and Other, and Payloads.
                       </desc>
                       <g
@@ -1058,43 +1060,43 @@ export function SpreadsPrimary({
               <p className="kicker">02 — Storage &amp; Domains</p>
               <h2 className="headline-h2" id="h02" tabIndex={-1}>
                 <span className="line">
-                  <span className="line-inner">Textures and DCC</span>
+                  <span className="line-inner">Textures and source files</span>
                 </span>
                 <span className="line">
-                  <span className="line-inner">sources drive{" "}
+                  <span className="line-inner">make up{" "}
                     {payloadLayers
                       ? `${Math.round(
                           payloadLayers[0].value + payloadLayers[1].value
                         )}%`
                       : "90%"}
+                    of the
                   </span>
                 </span>
                 <span className="line">
-                  <span className="line-inner">of catalog weight.</span>
+                  <span className="line-inner">repository size.</span>
                 </span>
               </h2>
               <hr className="rule-strong" />
               <div className="body-cols">
                 <div>
                   <p>
-                    Although SimReady ships as an OpenUSD simulation catalog,
-                    actual USD geometry occupies just{" "}
+                    In this OpenUSD catalog, geometry accounts for{" "}
                     {payloadLayers ? payloadLayers[2].value : "—"} % (
                     {payloadLayers ? payloadLayers[2].gb : "—"} GB) of the{" "}
-                    {kpis ? kpis.totalSizeGb : "—"} GB repository, and physics
-                    payloads take{" "}
+                    {kpis ? kpis.totalSizeGb : "—"} GB repository; physics
+                    payloads account for{" "}
                     {payloadLayers ? payloadLayers[4].value : "—"} % (
                     {payloadLayers ? payloadLayers[4].gb : "—"} GB). Rendered
                     textures ({payloadLayers ? payloadLayers[0].value : "—"} %)
-                    and original DCC source files (
-                    {payloadLayers ? payloadLayers[1].value : "—"} %) account
-                    for over{" "}
+                    and original digital content creation (DCC) source files (
+                    {payloadLayers ? payloadLayers[1].value : "—"} %) together
+                    account for over{" "}
                     {payloadLayers
                       ? fmt(
                           Math.floor(payloadLayers[0].gb + payloadLayers[1].gb)
                         )
                       : "—"}{" "}
-                    GB.
+                    GB of repository storage.
                   </p>
                   <p>
                     Parsing taxonomy groups and asset schemas reveals{" "}
@@ -1115,10 +1117,9 @@ export function SpreadsPrimary({
                 </div>
                 <div>
                   <p>
-                    Lightweight domains average minimal download footprints and
-                    sub-kilogram masses, making them fast to stream into Isaac
-                    Sim scenes, whereas clinical and industrial consoles span
-                    multi-mesh assemblies.
+                    Several domains have small download footprints and
+                    sub-kilogram median masses. Larger medical and industrial
+                    assets often contain many meshes.
                   </p>
                   <p>
                     Hover or focus any domain row in the table to cross-highlight
@@ -1158,17 +1159,15 @@ export function SpreadsPrimary({
               <div className="body-cols">
                 <div>
                   <p>
-                    Each domain undergoes NVIDIA’s simready-foundation
+                    Each domain is evaluated with NVIDIA’s SimReady Foundation
                     validation suite against the Robotics-Prop profile. Hollow
-                    circles mark each domain’s overall pass rate across all
-                    feature rows, while filled dots show the core schema check
-                    (FET000_CORE).
+                    circles show the overall pass rate across feature checks;
+                    filled dots show the core-schema check (FET000_CORE).
                   </p>
                   <p>
-                    While core structure clears high compliance across almost
-                    all domains, overall pass rates settle substantially lower—
-                    pulled down by strict material MDL (VM.MDL.001) and neutral
-                    alignment (AA.001) requirements.
+                    Overall pass rates are lower, with recurring failures in
+                    rigid-body mass balance (RB.MB.001), MDL material schema
+                    (VM.MDL.001), and neutral alignment (AA.001).
                   </p>
                 </div>
                 <div>
@@ -1453,12 +1452,11 @@ export function SpreadsPrimary({
                 <div className="body-cols">
                   <div>
                     <p>
-                      Per-asset mass sums PhysX rigid-body masses exported to
-                      assets.json. Across the full catalog, the typical object
-                      is light (median{" "}
-                      {kpis ? fmt(kpis.medianMassKg, 2) : "—"} kg, from a{" "}
-                      {kpis ? fmt(kpis.minMassGrams, 2) : "—"} g part up),
-                      making it ideal for tabletop robotic manipulation.
+                      Per-asset mass sums the PhysX rigid-body masses listed in
+                      assets.json. The median is{" "}
+                      {kpis ? fmt(kpis.medianMassKg, 2) : "—"} kg; the minimum
+                      recorded mass is{" "}
+                      {kpis ? fmt(kpis.minMassGrams, 2) : "—"} g.
                     </p>
                     <p>
                       However, {kpis ? fmt(kpis.massOutliersCount) : "—"}{" "}
@@ -1684,9 +1682,11 @@ export function SpreadsPrimary({
                     batch volumes and domain composition at each stage.
                   </p>
                   <p>
-                    Note that {kpis ? fmt(kpis.nNoPayloads) : "—"} assets ship
-                    without packaging payloads, bringing the full repository
-                    total to {kpis ? fmt(kpis.nAssets) : "—"} models.
+                    The full catalog contains{" "}
+                    {kpis ? fmt(kpis.nAssets) : "—"} entries;{" "}
+                    {kpis ? fmt(kpis.nNoPayloads) : "—"} have no packaging
+                    payload, leaving {kpis ? fmt(kpis.nOk) : "—"} packaged
+                    models.
                   </p>
                 </div>
               </div>

@@ -210,7 +210,7 @@ function AssetSchematicSvg({ m }: { m: CatalogAsset }) {
         fill="var(--magenta)"
       />
       <text x={276} y={108} className="svg-micro">
-        Tex {texPct}% · DCC {srcPct}% · Geom {geomPct}%
+        Tex {texPct}% · Source {srcPct}% · Geom {geomPct}%
       </text>
     </svg>
   );
@@ -1107,7 +1107,7 @@ export function AssetExplorerSection({
                       </span>
                     </div>
                     <div className="inspector-kv-item">
-                      <span className="mono-meta">Source DCC / Payloads</span>
+                      <span className="mono-meta">Source files / Payloads</span>
                       <span className="inspector-kv-val">
                         {fmt(inspected.srcMB, 1)} / {fmt(inspected.pyMB, 2)} MB
                       </span>

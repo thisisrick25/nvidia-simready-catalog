@@ -17,7 +17,9 @@ export function ColophonFooter({
             <span className="logotype logotype--footer">
               <span className="logotype-brand">simready</span>
               <span className="logotype-rule" />
-              <span className="logotype-title">NVIDIA OpenUSD Catalog</span>
+              <span className="logotype-title">
+                NVIDIA OpenUSD Asset Explorer
+              </span>
               <span className="logotype-year">
                 {asOf ? asOf.slice(0, 4) : "2026"}
               </span>
@@ -25,12 +27,59 @@ export function ColophonFooter({
             <span className="micro-upper" style={{ marginTop: "var(--s-2)" }}>
               Catalog Analytics · Data as of {asOf || "loading…"}
             </span>
+            <p>
+              © 2026{" "}
+              <a
+                className="inspector-link"
+                href="https://github.com/thisisrick25"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Swapnaneel Patra
+              </a>
+              {" · "}
+              <a
+                className="inspector-link"
+                href="https://github.com/thisisrick25/nvidia-simready-catalog"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+              {" · "}
+              <a
+                className="inspector-link"
+                href="https://swapnaneel.me/projects/nvidia-simready-catalog"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Website
+              </a>
+            </p>
           </div>
 
           <div className="colophon-col">
-            <span className="micro-upper">Dataset &amp; Portal Source</span>
+            <span className="micro-upper">Software License · MIT</span>
             <p>
-              Aggregated from{" "}
+              The portal’s original application code is licensed under the{" "}
+              <a
+                className="inspector-link"
+                href="https://github.com/thisisrick25/nvidia-simready-catalog/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                MIT License
+              </a>
+              . View the{" "}
+              <a
+                className="inspector-link"
+                href="https://github.com/thisisrick25/nvidia-simready-catalog"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                portal source code
+              </a>{" "}
+              on GitHub. Catalog data is published in the{" "}
               <a
                 className="inspector-link"
                 href="https://huggingface.co/datasets/thisisrick25/nvidia-simready-catalog"
@@ -38,28 +87,30 @@ export function ColophonFooter({
                 rel="noopener noreferrer"
               >
                 Hugging Face dataset
-              </a>{" "}
-              and{" "}
-              <a
-                className="inspector-link"
-                href="https://github.com/thisisrick25/nvidia-simready-catalog"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub portal
-              </a>{" "}
-              (<code>assets.json</code>, <code>validation.json</code>,{" "}
-              <code>materials.json</code>, <code>meshes.json</code>,{" "}
-              <code>stats.json</code>).
+              </a>
+              .
             </p>
           </div>
 
           <div className="colophon-col">
-            <span className="micro-upper">Upstream Attribution</span>
+            <span className="micro-upper">
+              Data &amp; Asset License · CC BY 4.0
+            </span>
             <p>
-              Upstream 3D OpenUSD models © NVIDIA Corporation (
-              <code>nvidia/simready-assets</code>), licensed under Creative
-              Commons Attribution 4.0 International (CC BY 4.0). Coordinate frame:
+              NVIDIA SimReady assets, thumbnails, and metadata, plus derived
+              catalog data, statistics, charts, and dataset-card content, are
+              licensed under the{" "}
+              <a
+                className="inspector-link"
+                href="https://github.com/thisisrick25/nvidia-simready-catalog/blob/main/LICENSE-DATA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Creative Commons Attribution 4.0 International (CC BY 4.0)
+              </a>
+              . Upstream 3D OpenUSD models © NVIDIA Corporation (
+              <code>nvidia/simready-assets</code>). This independent project is
+              not affiliated with or endorsed by NVIDIA. Coordinate frame:
               Z-up, 1.0 m/unit.
             </p>
           </div>
