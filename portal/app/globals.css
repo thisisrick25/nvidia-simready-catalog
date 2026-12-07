@@ -2513,16 +2513,8 @@
   object-fit: cover;
   display: block;
 }
-.inspector-media-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-3);
+.inspector-media {
   margin-top: var(--s-3);
-}
-@media (max-width: 560px) {
-  .inspector-media-pair {
-    grid-template-columns: 1fr;
-  }
 }
 .inspector-thumb-box {
   border: 1px solid var(--rule);

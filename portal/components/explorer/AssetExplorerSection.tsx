@@ -1054,16 +1054,13 @@ export function AssetExplorerSection({
                       </div>
                     )}
 
-                  <div className="inspector-media-pair">
+                  <div className="inspector-media">
                     <div className="inspector-thumb-box">
                       <AssetThumbnail
                         src={inspected.thumbUrl}
                         alt={`${inspected.asset} render preview`}
                         className=""
                       />
-                    </div>
-                    <div className="inspector-schematic-box">
-                      <AssetSchematicSvg m={inspected} />
                     </div>
                   </div>
                 </div>
@@ -1112,6 +1109,13 @@ export function AssetExplorerSection({
                         {fmt(inspected.srcMB, 1)} / {fmt(inspected.pyMB, 2)} MB
                       </span>
                     </div>
+                  </div>
+                </div>
+
+                <div className="inspector-section">
+                  <p className="micro-upper">Engineering Schematic</p>
+                  <div className="inspector-schematic-box">
+                    <AssetSchematicSvg m={inspected} />
                   </div>
                 </div>
 
