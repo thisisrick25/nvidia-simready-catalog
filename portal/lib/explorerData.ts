@@ -562,7 +562,7 @@ export function buildLiveCatalogData(
       text: "var(--on-violet)",
     },
     {
-      name: "Source DCC",
+      name: "Source files",
       value: Number(((srcBytes / denomBytes) * 100).toFixed(1)),
       gb: Number((srcBytes / 1e9).toFixed(1)),
       color: "var(--vermilion)",
