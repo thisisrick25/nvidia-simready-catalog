@@ -2134,12 +2134,15 @@
     .colophon {
       padding: var(--s-8) 0 var(--s-9);
     }
+    .colophon-brand-row {
+      padding-top: var(--s-6);
+      margin-bottom: var(--s-5);
+      border-top: 1px solid var(--ink);
+    }
     .colophon-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--s-5);
-      padding-top: var(--s-6);
-      border-top: 1px solid var(--ink);
     }
     @media (max-width: 1023px) {
       .colophon-grid {

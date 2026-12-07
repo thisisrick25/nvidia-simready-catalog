@@ -12,18 +12,20 @@ export function ColophonFooter({
   return (
     <footer className="colophon" role="contentinfo">
       <div className="spread-container">
+        <div className="colophon-brand-row">
+          <span className="logotype logotype--footer">
+            <span className="logotype-brand">simready</span>
+            <span className="logotype-rule" />
+            <span className="logotype-title">
+              NVIDIA OpenUSD Asset Explorer
+            </span>
+            <span className="logotype-year">
+              {asOf ? asOf.slice(0, 4) : "2026"}
+            </span>
+          </span>
+        </div>
         <div className="colophon-grid">
           <div className="colophon-col">
-            <span className="logotype logotype--footer">
-              <span className="logotype-brand">simready</span>
-              <span className="logotype-rule" />
-              <span className="logotype-title">
-                NVIDIA OpenUSD Asset Explorer
-              </span>
-              <span className="logotype-year">
-                {asOf ? asOf.slice(0, 4) : "2026"}
-              </span>
-            </span>
             <span className="micro-upper" style={{ marginTop: "var(--s-2)" }}>
               Catalog Analytics · Data as of {asOf || "loading…"}
             </span>
@@ -31,7 +33,7 @@ export function ColophonFooter({
               © 2026{" "}
               <a
                 className="inspector-link"
-                href="https://github.com/thisisrick25"
+                href="https://swapnaneel.me"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -45,15 +47,6 @@ export function ColophonFooter({
                 rel="noopener noreferrer"
               >
                 GitHub
-              </a>
-              {" · "}
-              <a
-                className="inspector-link"
-                href="https://swapnaneel.me/projects/nvidia-simready-catalog"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Website
               </a>
             </p>
           </div>
@@ -89,6 +82,17 @@ export function ColophonFooter({
                 Hugging Face dataset
               </a>
               .
+            </p>
+            <p>
+              Dashboard reference:{" "}
+              <a
+                className="inspector-link"
+                href="https://aistudio.google.com/apps/bundled/interactive-data-dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google AI Studio Interactive Data Dashboard
+              </a>
             </p>
           </div>
 
