@@ -4,9 +4,9 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SimReady Catalog Explorer – NVIDIA OpenUSD Asset Analytics",
+  title: "NVIDIA OpenUSD Asset Explorer | SimReady Catalog",
   description:
-    "Interactive data visualization and catalog explorer for NVIDIA SimReady OpenUSD 3D simulation assets: 2,919 assets, 517.85 GB, PhysX/MuJoCo/Newton physics, and Robotics-Prop validation.",
+    "Explore NVIDIA SimReady OpenUSD 3D assets in a searchable catalog with physics metadata, validation results, and PhysX, MuJoCo, and Newton variants.",
   metadataBase: new URL("https://swapnaneel.me"),
   alternates: {
     canonical: "/projects/nvidia-simready-catalog",
