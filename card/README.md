@@ -18,24 +18,24 @@ pretty_name: SimReady Assets (NVIDIA)
 # NVIDIA SimReady Assets — Community Dataset Card
 
 > [!NOTE]
-> This card was produced by the community catalog project and offered to NVIDIA; numbers are computed programmatically from the repo tree and payload files on 2026-12-02. Verify against https://huggingface.co/datasets/nvidia/simready-assets for the latest state.
+> This card was produced by the community catalog project and offered to NVIDIA; numbers are computed programmatically from the repo tree and payload files on 2026-12-07. Verify against https://huggingface.co/datasets/nvidia/simready-assets for the latest state.
 
-NVIDIA's **SimReady Assets** are simulation-ready 3D models for robotics and Physical AI: every asset ships with tuned physics (mass, inertia, collision approximations), materials, and variants for **PhysX**, **MuJoCo**, and **Newton** physics engines. The dataset contains **2,919 assets** totaling **517.85 GB** under **CC-BY-4.0**.
+NVIDIA's **SimReady Assets** are simulation-ready 3D models for robotics and Physical AI: every asset ships with tuned physics (mass, inertia, collision approximations), materials, and variants for **PhysX**, **MuJoCo**, and **Newton** physics engines. The dataset contains **3,452 assets** totaling **506.04 GB** under **CC-BY-4.0**.
 
 ## Dataset at a glance
 
 |  |  |
 |---|---|
-| Assets | 2,919 |
-| Total size | 517.85 GB |
-| Files | 193,453 |
-| Categories | 113 |
-| Articulated assets | 5 (0.2%) |
-| PhysX variant | 2,911 |
-| MuJoCo variant | 2,911 |
-| Newton variant | 2,911 |
+| Assets | 3,452 |
+| Total size | 506.04 GB |
+| Files | 199,867 |
+| Categories | 268 |
+| Articulated assets | 5 (0.1%) |
+| PhysX variant | 3,444 |
+| MuJoCo variant | 3,444 |
+| Newton variant | 3,444 |
 | License | CC-BY-4.0 |
-| Data as of | 2026-12-02 |
+| Data as of | 2026-12-07 |
 
 ## Directory structure
 
@@ -71,26 +71,26 @@ Asset names follow `<category>_<type>_<variant>` (e.g. `food_produce_banana_m01`
 
 | Category (taxonomy group) | Assets |
 |---|---|
-| common_assets | 2,314 |
-| props_isaac | 106 |
-| props_food | 91 |
-| omniverse | 85 |
-| simready_usd | 84 |
-| props_kitchen_france | 46 |
+| common_assets | 2,305 |
+| simready_usd | 461 |
+| props_isaac | 105 |
+| props_food | 88 |
+| omniverse | 83 |
+| props_kitchen_france | 64 |
 | props_warehouse | 32 |
-| SIM_READY | 32 |
+| SIM_READY | 30 |
 | props_kitchenware | 6 |
 | props_automotive_workshop_tools | 5 |
 | props_softbody | 4 |
 | props_endeavor_kitchen | 3 |
 | akorkodola | 2 |
 | props_automotive_parts | 2 |
+| Art-Team | 1 |
+| simready_assets_debug | 1 |
 | appliance_stoveHood_a01 | 1 |
-| cleaning_bathproduct_a01 | 1 |
-| cleaning_bathproduct_a02 | 1 |
-| cleaning_bathproduct_a03 | 1 |
-| sm_cleaning_napkin_a01_01.usda | 1 |
-| sm_cleaning_spray_a01_01.usda | 1 |
+| automotive_warningTriangle_folding_a01 | 1 |
+| automotive_warningTriangle_freestanding_a01 | 1 |
+| automotive_wheelChock_a01 | 1 |
 
 ![Assets per category](assets/categories.png)
 
@@ -101,14 +101,14 @@ Per-mesh physics properties (`physics:mass`, `physics:centerOfMass`, `physics:di
 | Mass (per-asset sum) | Value |
 |---|---|
 | Minimum | 0.000109254 kg |
-| Median | 0.89697 kg |
-| Mean | 2242.58 kg |
+| Median | 0.832016 kg |
+| Mean | 2957.1 kg |
 | Maximum | 952461 kg |
 
 > [!WARNING]
-> **Known data quality note:** 33 assets (1.13%) report a summed mass above 5000 kg (e.g. warehouse structural modules, an exhaust manifold at ~500,000 kg) — these look like authoring/export defects in NVIDIA's source USD rather than real weights. We report the numbers as-is, unmodified; use the **median** above rather than the mean when reasoning about a typical asset.
+> **Known data quality note:** 42 assets (1.22%) report a summed mass above 5000 kg (e.g. warehouse structural modules, an exhaust manifold at ~500,000 kg) — these look like authoring/export defects in NVIDIA's source USD rather than real weights. We report the numbers as-is, unmodified; use the **median** above rather than the mean when reasoning about a typical asset.
 
-Collision approximations in use: `convexDecomposition` (9), `sdf` (11,043)
+Collision approximations in use: `convexDecomposition` (19), `convexHull` (2), `sdf` (11,906)
 
 ![Mass distribution](assets/mass_hist.png)
 ![Download size](assets/sizes_hist.png)
@@ -118,15 +118,15 @@ Collision approximations in use: `convexDecomposition` (9), `sdf` (11,043)
 | Asset | Mass (kg) |
 |---|---|
 | modular_warehouse_h10m_corner_out_a01 | 952461 |
+| modular_warehouse_a07_h10m_straight_a01 | 613228 |
+| modular_warehouse_a03_h10m_straight_a01 | 549670 |
+| modular_warehouse_a11_h10m_straight_a01 | 538893 |
 | exhaustSystem_exhaust_manifold_f01 | 501226 |
 | modular_warehouse_h450cm_straight_e01 | 488196 |
+| modular_warehouse_a10_h10m_straight_a01 | 417495 |
 | modular_warehouse_a12_h10m_straight_a01 | 406372 |
 | modular_warehouse_h10m_straight_90_a04 | 404025 |
-| warehouse_h10m_straight_90_a04 | 400081 |
-| warehouse_h10m_straight_a04 | 399748 |
-| modular_warehouse_h10m_straight_a04 | 398601 |
-| modular_warehouse_h10m_center_a01 | 302944 |
-| set_office_main_a01 | 267161 |
+| modular_warehouse_a08_h10m_straight_a01 | 401658 |
 
 ### Lightest assets
 
@@ -137,11 +137,11 @@ Collision approximations in use: `convexDecomposition` (9), `sdf` (11,043)
 | factory_nut_m4_tight | 0.000268642 |
 | hardware_screw_95_a01 | 0.000406182 |
 | hardware_screw_99_physics_a01 | 0.0005 |
+| cleaning_soapBar_a01 | 0.000625362 |
 | factory_bolt_m4_loose | 0.000628067 |
 | factory_bolt_m04_loose | 0.00063011 |
 | screw_high_res | 0.000635557 |
 | factory_bolt_m4_tight | 0.000651207 |
-| factory_bolt_m04_tight | 0.000651707 |
 
 ## Physics engine variants
 
@@ -155,23 +155,23 @@ Assets embed their own validation results (`SimReady_Metadata → validation`), 
 
 | Feature | Pass rate | Passed / total |
 |---|---|---|
-| FET000_CORE | 91.8% | 3,187 / 3,471 |
-| FET001_BASE_NEUTRAL | 1.5% | 54 / 3,690 |
-| FET003_BASE_NEUTRAL | 99.9% | 3,684 / 3,689 |
-| FET003_BASE_PHYSX | 99.3% | 3,610 / 3,637 |
-| FET004_BASE_NEUTRAL | 42.6% | 1,571 / 3,690 |
-| FET004_BASE_PHYSX | 42.3% | 1,538 / 3,637 |
-| FET005_BASE_NEUTRAL | 65.4% | 2,412 / 3,690 |
-| FET006_BASE_MDL | 1.2% | 40 / 3,470 |
+| FET000_CORE | 91.8% | 3,167 / 3,451 |
+| FET001_BASE_NEUTRAL | 1.5% | 54 / 3,670 |
+| FET003_BASE_NEUTRAL | 99.9% | 3,664 / 3,669 |
+| FET003_BASE_PHYSX | 99.3% | 3,590 / 3,617 |
+| FET004_BASE_NEUTRAL | 42.8% | 1,571 / 3,670 |
+| FET004_BASE_PHYSX | 42.5% | 1,538 / 3,617 |
+| FET005_BASE_NEUTRAL | 65.2% | 2,392 / 3,670 |
+| FET006_BASE_MDL | 1.2% | 40 / 3,450 |
 | FET100_BASE_ISAACSIM | 0.0% | 0 / 1 |
 
 Most common failing requirements:
 
 | Failing requirement | Occurrences |
 |---|---|
-| RB.MB.001 | 3,973 |
-| AA.001 | 3,464 |
-| VM.MDL.001 | 3,417 |
+| RB.MB.001 | 3,933 |
+| AA.001 | 3,444 |
+| VM.MDL.001 | 3,397 |
 | GSP.001 | 1,190 |
 | NP.008 | 169 |
 | HI.009 | 83 |
@@ -189,7 +189,7 @@ Most common failing requirements:
 
 ## Growth
 
-Packaging dates extracted from package IDs run 2026-10-08 → 2026-11-19:
+Packaging dates extracted from package IDs run 2026-10-08 → 2026-12-03:
 
 ![Growth](assets/growth.png)
 
@@ -233,4 +233,4 @@ for prim in stage.Traverse():
 - **SimReady Foundation** (validation specs & tooling): https://github.com/NVIDIA/simready-foundation
 - **Isaac Sim**: https://developer.nvidia.com/isaac/sim
 
-_Generated from repository data as of 2026-12-02; the dataset grows daily — re-run the pipeline for fresh numbers._
+_Generated from repository data as of 2026-12-07; the dataset grows daily — re-run the pipeline for fresh numbers._

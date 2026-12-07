@@ -1,6 +1,6 @@
 # SimReady Catalog — Dataset Card & Explorer for NVIDIA SimReady Assets
 
-NVIDIA's [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) is a <!-- generated-dataset-summary:start -->517.85 GB dataset of 2,919 simulation-ready 3D models for robotics and Physical AI.<!-- generated-dataset-summary:end -->
+NVIDIA's [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) is a <!-- generated-dataset-summary:start -->506.04 GB dataset of 3,452 simulation-ready 3D models for robotics and Physical AI.<!-- generated-dataset-summary:end -->
 Every asset ships with tuned physics (mass, inertia, collision shapes), PBR materials,
 and engine-specific variants for PhysX, MuJoCo, and Newton. The dataset is released
 under CC-BY-4.0. As of this writing, **NVIDIA ships no dataset card, no summary
@@ -41,13 +41,13 @@ The dataset card includes:
 ## Key Findings
 
 <!-- generated-key-findings:start -->
-- **2,919 assets** across **113 taxonomy groups**
-- **193,453 files** totaling 517.85 GB
-- Physics variants: **PhysX 2,911**, **MuJoCo 2,911**, **Newton 2,911**; **8 assets** have no payload files
+- **3,452 assets** across **268 taxonomy groups**
+- **199,867 files** totaling 506.04 GB
+- Physics variants: **PhysX 3,444**, **MuJoCo 3,444**, **Newton 3,444**; **8 assets** have no payload files
 - **5 articulated assets**
-- Median mass **0.89697 kg**; 33 exceed 5,000 kg
+- Median mass **0.832016 kg**; 42 exceed 5,000 kg
 - **55.6% validation pass rate** across FET features; top failing requirements are RB.MB.001, AA.001, VM.MDL.001
-- Deploy dates span **2026-10-08 to 2026-11-19**, with the bulk (2,137 assets) packaged on 2026-10-09
+- Deploy dates span **2026-10-08 to 2026-12-03**, with the bulk (2,123 assets) packaged on 2026-10-09
 - Licensed **CC-BY-4.0**
 <!-- generated-key-findings:end -->
 
@@ -157,7 +157,7 @@ The pipeline contains <!-- generated-pipeline-module-count:start -->14<!-- gener
 ### Stage 1: Inventory
 
 <!-- generated-inventory-summary:start -->
-`inventory.py` calls the HuggingFace tree API to list every file in the dataset repo without downloading anything. Each of the **193,453 files** is classified by kind (payload_usda, packaging_json, thumbnail, texture, geometry, metadata, etc.) and written to `data/inventory.parquet`.
+`inventory.py` calls the HuggingFace tree API to list every file in the dataset repo without downloading anything. Each of the **199,867 files** is classified by kind (payload_usda, packaging_json, thumbnail, texture, geometry, metadata, etc.) and written to `data/inventory.parquet`.
 <!-- generated-inventory-summary:end -->
 
 ### Stage 2: Fetch
@@ -165,7 +165,7 @@ The pipeline contains <!-- generated-pipeline-module-count:start -->14<!-- gener
 `fetch.py` uses `huggingface_hub.snapshot_download()` with `allow_patterns` to pull
 only the files the pipeline needs: `.usda` payloads, `sm_*.usd` scene files,
 packaging JSONs, metadata, and thumbnails. This selectively downloads a subset
-instead of the full <!-- generated-fetch-size:start -->517.85 GB<!-- generated-fetch-size:end -->
+instead of the full <!-- generated-fetch-size:start -->506.04 GB<!-- generated-fetch-size:end -->
 dataset. The `--limit N` flag restricts the download to the first N assets for quick iteration.
 
 ### Stage 3: Extract
