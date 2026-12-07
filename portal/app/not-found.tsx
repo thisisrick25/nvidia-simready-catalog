@@ -2,15 +2,21 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="flex h-[60vh] flex-col items-center justify-center gap-4 text-center px-4">
-      <h1 className="text-6xl font-bold">404</h1>
-      <p className="text-xl text-muted-foreground">Page not found</p>
-      <Link
-        href="/"
-        className="mt-4 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary hover:underline"
-      >
-        Back to dataset card
-      </Link>
-    </div>
+    <main className="spread" style={{ minHeight: "70vh", display: "grid", placeItems: "center" }}>
+      <div className="spread-container" style={{ textAlign: "center" }}>
+        <p className="kicker">404 — Page Not Found</p>
+        <h1 className="headline-h2" style={{ marginTop: "var(--s-2)" }}>
+          Record outside catalog index.
+        </h1>
+        <p className="lede" style={{ margin: "var(--s-4) auto 0" }}>
+          The requested page does not exist in the SimReady Catalog Explorer.
+        </p>
+        <div style={{ marginTop: "var(--s-6)" }}>
+          <Link href="/" className="seg-btn" aria-pressed="true" style={{ display: "inline-flex", textDecoration: "none" }}>
+            ← Return to Overview
+          </Link>
+        </div>
+      </div>
+    </main>
   );
 }

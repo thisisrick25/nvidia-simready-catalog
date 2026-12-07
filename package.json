@@ -2,7 +2,14 @@
   "name": "simready-catalog",
   "private": true,
   "version": "0.1.0",
+  "workspaces": [
+    "portal"
+  ],
   "scripts": {
+    "dev": "npm run dev --workspace=simready-catalog-portal",
+    "build": "npm run build --workspace=simready-catalog-portal",
+    "start": "npm run start --workspace=simready-catalog-portal",
+    "lint": "npm run lint --workspace=simready-catalog-portal",
     "portal": "cd portal && npm run dev",
     "portal:build": "cd portal && npm run build:static",
     "portal:start": "cd portal && npm run start"

@@ -1,25 +1,36 @@
 import type { Metadata } from "next";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Analytics } from "@vercel/analytics/react";
+import Script from "next/script";
 import "./globals.css";
-import { Analytics } from '@vercel/analytics/react'
-import Script from 'next/script'
 
 export const metadata: Metadata = {
-  title: "NVIDIA SimReady Assets | Community Dataset Card",
+  title: "SimReady Catalog Explorer – NVIDIA OpenUSD Asset Analytics",
   description:
-    "A community-built dataset card for NVIDIA SimReady Assets, with interactive asset, physics, and validation details.",
+    "Interactive data visualization and catalog explorer for NVIDIA SimReady OpenUSD 3D simulation assets: 2,919 assets, 517.85 GB, PhysX/MuJoCo/Newton physics, and Robotics-Prop validation.",
   metadataBase: new URL("https://swapnaneel.me"),
   alternates: {
     canonical: "/projects/nvidia-simready-catalog",
   },
-
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-    {/* <!-- Google tag (gtag.js) --> */}
-      <Script async src="https://www.googletagmanager.com/gtag/js?id=G-HVS1V1YG5Z"></Script>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="theme-color" content="#6C50F6" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var ids=['lavender-press','newsprint','night-edition','gazette-mono','swiss-poster','forest-ochre','riso-pastel','nvidia-simready'];var t='lavender-press';try{var s=localStorage.getItem('folio.theme.v1');if(ids.indexOf(s)>-1)t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();`,
+          }}
+        />
+      </head>
+      {/* <!-- Google tag (gtag.js) --> */}
+      <Script
+        async
+        src="https://www.googletagmanager.com/gtag/js?id=G-HVS1V1YG5Z"
+      />
       <Script id="google-analytics" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -28,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         gtag('config', 'G-HVS1V1YG5Z');`}
       </Script>
       <body>
-        <TooltipProvider>{children}</TooltipProvider>
+        {children}
         <Analytics />
       </body>
     </html>
